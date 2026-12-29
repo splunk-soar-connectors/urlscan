@@ -58,9 +58,7 @@ def test_lookup_malicious_domain_returns_count_and_summary(mocker):
     assert summary.count == 2
     assert summary.first_seen == "2019-08-24T14:15:22Z"
     assert summary.last_seen == "2020-01-01T00:00:00Z"
-    soar.set_message.assert_called_once_with(
-        "Domain has been seen in 2 malicious scan results"
-    )
+    soar.set_message.assert_called_once_with("Domain has been seen in 2 malicious scan results")
 
 
 def test_lookup_malicious_domain_allows_zero_count_with_null_timestamps(mocker):
@@ -106,9 +104,7 @@ def test_lookup_malicious_domain_requires_api_key(mocker):
 def test_lookup_malicious_domain_rejects_invalid_count(mocker, count):
     mocker.patch(
         "src.actions.lookup.UrlscanClient.request",
-        return_value=UrlscanResponse(
-            True, {"observable": "example.com", "count": count}
-        ),
+        return_value=UrlscanResponse(True, {"observable": "example.com", "count": count}),
     )
 
     with pytest.raises(ActionFailure, match="valid count"):

@@ -19,7 +19,5 @@ def test_client_defaults_to_tls_verification_for_assets_without_the_field():
     client = UrlscanClient.from_asset(Asset.model_validate({}))
     assert client.verify_server_cert is True
 
-    opt_out = UrlscanClient.from_asset(
-        Asset.model_validate({"verify_server_cert": False})
-    )
+    opt_out = UrlscanClient.from_asset(Asset.model_validate({"verify_server_cert": False}))
     assert opt_out.verify_server_cert is False

@@ -22,9 +22,7 @@ class DetonateSummary(ActionOutput):
             "0599692c5298dd88f731960c55299f8de3331cf1"  # pragma: allowlist secret
         ]
     )
-    name: str | None = OutputField(
-        example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"]
-    )
+    name: str | None = OutputField(example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"])
     file_type: str | None = OutputField(example_values=["image/png"])
     id: int | None = OutputField(example_values=[722])
     container_id: int | None = OutputField(example_values=[2390])
@@ -36,9 +34,7 @@ class ReportSummary(ActionOutput):
         cef_types=["urlscan submission id"],
         example_values=["f04f2a29-d455-4830-874a-88191fb79352"],
     )
-    scan_uuid: str | None = OutputField(
-        example_values=["f04f2a29-d455-4830-874a-88191fb79352"]
-    )
+    scan_uuid: str | None = OutputField(example_values=["f04f2a29-d455-4830-874a-88191fb79352"])
     page_domain: str | None = OutputField(example_values=["yahoo.com"])
     added_tags_num: int = OutputField(example_values=[1])
 
@@ -89,9 +85,7 @@ class SimplePageOutput(PermissiveActionOutput):
     tlsValidDays: int | None = OutputField(example_values=[83])
     tlsValidFrom: str | None = OutputField(example_values=["2024-06-24T06:35:44.000Z"])
     umbrellaRank: int | None = OutputField(example_values=[10])
-    url: str | None = OutputField(
-        cef_types=["url"], example_values=["https://www.yahoo.com"]
-    )
+    url: str | None = OutputField(cef_types=["url"], example_values=["https://www.yahoo.com"])
 
 
 class SimpleTaskOutput(PermissiveActionOutput):
@@ -99,27 +93,19 @@ class SimpleTaskOutput(PermissiveActionOutput):
         cef_types=["urlscan submission id"],
         example_values=["f04f2a29-d455-4830-874a-88191fb79352"],
     )
-    url: str | None = OutputField(
-        cef_types=["url"], example_values=["https://www.yahoo.com"]
-    )
-    domURL: str | None = OutputField(
-        cef_types=["url"], example_values=["http://test.test"]
-    )
+    url: str | None = OutputField(cef_types=["url"], example_values=["https://www.yahoo.com"])
+    domURL: str | None = OutputField(cef_types=["url"], example_values=["http://test.test"])
     domain: str | None = OutputField(example_values=["yahoo.com"])
     apexDomain: str | None = OutputField(example_values=["yahoo.com"])
     method: str | None = OutputField(example_values=["GET"])
     options: TaskOptionsOutput | None
     reportURL: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/result/f04f2a29-d455-4830-874a-88191fb79352/"
-        ],
+        example_values=["https://urlscan.io/result/f04f2a29-d455-4830-874a-88191fb79352/"],
     )
     screenshotURL: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/screenshots/f04f2a29-d455-4830-874a-88191fb79352.png"
-        ],
+        example_values=["https://urlscan.io/screenshots/f04f2a29-d455-4830-874a-88191fb79352.png"],
     )
     source: str | None = OutputField(example_values=["4b0fb6d4"])
     time: str | None = OutputField(example_values=["2017-08-07T19:13:17.870Z"])
@@ -169,15 +155,9 @@ class TlsProtocolsOutput(PermissiveActionOutput):
     tls_1_2_ecdhe_rsa_aes_128_gcm: float | None = OutputField(
         alias="TLS 1.2 / ECDHE_RSA / AES_128_GCM"
     )
-    tls_1_3_none_aes_128_gcm: float | None = OutputField(
-        alias="TLS 1.3 / NONE / AES_128_GCM"
-    )
-    tls_1_3_empty_aes_128_gcm: float | None = OutputField(
-        alias="TLS 1.3 /  / AES_128_GCM"
-    )
-    tls_1_3_empty_aes_256_gcm: float | None = OutputField(
-        alias="TLS 1.3 /  / AES_256_GCM"
-    )
+    tls_1_3_none_aes_128_gcm: float | None = OutputField(alias="TLS 1.3 / NONE / AES_128_GCM")
+    tls_1_3_empty_aes_128_gcm: float | None = OutputField(alias="TLS 1.3 /  / AES_128_GCM")
+    tls_1_3_empty_aes_256_gcm: float | None = OutputField(alias="TLS 1.3 /  / AES_256_GCM")
 
 
 class StatsGroupOutput(PermissiveActionOutput):
@@ -192,9 +172,7 @@ class StatsGroupOutput(PermissiveActionOutput):
     index: int | None = OutputField(example_values=[0])
     initiators: list[str] | None = OutputField(example_values=[["redirect"]])
     ip: str | None = OutputField(cef_types=["ip", "ipv6"], example_values=["8.8.8.8"])
-    ips: list[str] | None = OutputField(
-        cef_types=["ip", "ipv6"], example_values=[["8.8.8.8"]]
-    )
+    ips: list[str] | None = OutputField(cef_types=["ip", "ipv6"], example_values=[["8.8.8.8"]])
     ipv6: bool | None
     latency: int | None = OutputField(example_values=[25])
     percentage: int | None = OutputField(example_values=[100])
@@ -202,9 +180,7 @@ class StatsGroupOutput(PermissiveActionOutput):
     protocols: TlsProtocolsOutput | None
     rdns: RdnsOutput | None
     redirects: int | None = OutputField(example_values=[0])
-    regDomain: str | None = OutputField(
-        cef_types=["domain"], example_values=["yahoo.com"]
-    )
+    regDomain: str | None = OutputField(cef_types=["domain"], example_values=["yahoo.com"])
     requests: int | None = OutputField(example_values=[1])
     securityState: str | None = OutputField(example_values=["secure"])
     server: str | None = OutputField(example_values=["nginx"])
@@ -270,9 +246,7 @@ class ConsoleMessageOutput(PermissiveActionOutput):
     source: str | None = OutputField(example_values=["console-api"])
     text: str | None = OutputField(example_values=["message"])
     timestamp: int | None = OutputField(example_values=[1721648282157])
-    url: str | None = OutputField(
-        cef_types=["url"], example_values=["https://www.google.com"]
-    )
+    url: str | None = OutputField(cef_types=["url"], example_values=["https://www.google.com"])
 
 
 class ConsoleOutput(PermissiveActionOutput):
@@ -280,9 +254,7 @@ class ConsoleOutput(PermissiveActionOutput):
 
 
 class CookieOutput(PermissiveActionOutput):
-    domain: str | None = OutputField(
-        cef_types=["domain"], example_values=["google.com"]
-    )
+    domain: str | None = OutputField(cef_types=["domain"], example_values=["google.com"])
     expires: int | None = OutputField(example_values=[1721648282])
     httpOnly: bool | None
     name: str | None = OutputField(example_values=["session"])
@@ -304,31 +276,17 @@ class GlobalOutput(PermissiveActionOutput):
 
 
 class LinkOutput(PermissiveActionOutput):
-    href: str | None = OutputField(
-        cef_types=["url"], example_values=["https://www.google.com"]
-    )
+    href: str | None = OutputField(cef_types=["url"], example_values=["https://www.google.com"])
     text: str | None = OutputField(example_values=["Google"])
 
 
 class TimingOutput(PermissiveActionOutput):
-    beginNavigation: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
-    domContentEventFired: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
-    frameNavigated: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
-    frameStartedLoading: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
-    frameStoppedLoading: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
-    loadEventFired: str | None = OutputField(
-        example_values=["2024-07-22T10:18:02.157Z"]
-    )
+    beginNavigation: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
+    domContentEventFired: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
+    frameNavigated: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
+    frameStartedLoading: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
+    frameStoppedLoading: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
+    loadEventFired: str | None = OutputField(example_values=["2024-07-22T10:18:02.157Z"])
 
 
 class ReportMetaOutput(PermissiveActionOutput):
@@ -397,15 +355,11 @@ class SearchResultItemOutput(PermissiveActionOutput):
     task: SimpleTaskOutput | None
     result: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/api/v1/result/86b7f70a-5039-419f-9aeb-8cba09404e92"
-        ],
+        example_values=["https://urlscan.io/api/v1/result/86b7f70a-5039-419f-9aeb-8cba09404e92"],
     )
     screenshot: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/screenshots/f04f2a29-d455-4830-874a-88191fb79352.png"
-        ],
+        example_values=["https://urlscan.io/screenshots/f04f2a29-d455-4830-874a-88191fb79352.png"],
     )
     sort: list[str] | None = OutputField(
         example_values=[
@@ -427,9 +381,7 @@ class LookupActionOutput(PermissiveActionOutput):
 
 
 class MaliciousDomainOutput(PermissiveActionOutput):
-    observable: str | None = OutputField(
-        cef_types=["domain"], example_values=["example.com"]
-    )
+    observable: str | None = OutputField(cef_types=["domain"], example_values=["example.com"])
     type: str | None = OutputField(example_values=["domain"])
     count: int | None = OutputField(example_values=[0, 2])
     firstSeen: str | None = OutputField(example_values=["2019-08-24T14:15:22Z"])
@@ -445,9 +397,7 @@ class UrlscanReportOutput(PermissiveActionOutput):
     stats: SimpleStatsOutput | None
     submitter: SubmitterOutput | None
     task: SimpleTaskOutput | None
-    url: str | None = OutputField(
-        cef_types=["url"], example_values=["https://www.yahoo.com"]
-    )
+    url: str | None = OutputField(cef_types=["url"], example_values=["https://www.yahoo.com"])
     uuid: str | None = OutputField(
         cef_types=["urlscan submission id"],
         example_values=["f04f2a29-d455-4830-874a-88191fb79352"],
@@ -458,9 +408,7 @@ class UrlscanReportOutput(PermissiveActionOutput):
 
 class FieldErrorOutput(PermissiveActionOutput):
     location: str | None = OutputField(example_values=["body"])
-    msg: str | None = OutputField(
-        example_values=["must be between 5 and 2083 characters"]
-    )
+    msg: str | None = OutputField(example_values=["must be between 5 and 2083 characters"])
     param: str | None = OutputField(example_values=["url"])
     value: str | None = OutputField(example_values=["123"])
 
@@ -468,9 +416,7 @@ class FieldErrorOutput(PermissiveActionOutput):
 class DetonateActionOutput(UrlscanReportOutput):
     api: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/api/v1/result/f04f2a29-d455-4830-874a-88191fb79352/"
-        ],
+        example_values=["https://urlscan.io/api/v1/result/f04f2a29-d455-4830-874a-88191fb79352/"],
     )
     message: str | None = OutputField(example_values=["Submission successful"])
     description: str | None = OutputField(
@@ -480,18 +426,14 @@ class DetonateActionOutput(UrlscanReportOutput):
     options: TaskOptionsOutput | None
     result: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://urlscan.io/api/v1/result/f04f2a29-d455-4830-874a-88191fb79352"
-        ],
+        example_values=["https://urlscan.io/api/v1/result/f04f2a29-d455-4830-874a-88191fb79352"],
     )
     status: int | None = OutputField(example_values=[400])
     requested_url: str | None = OutputField(
         cef_types=["url"], example_values=["https://www.yahoo.com"]
     )
     requested_get_result: bool | None = OutputField(example_values=[True])
-    submitted_tags: list[str] | None = OutputField(
-        example_values=[["test_tag1", "test_tag2"]]
-    )
+    submitted_tags: list[str] | None = OutputField(example_values=[["test_tag1", "test_tag2"]])
     omitted_tags: list[str] | None = OutputField(
         example_values=[["this_tag_is_longer_than_twenty_nine_chars"]]
     )
@@ -508,9 +450,7 @@ class ScreenshotActionOutput(ActionOutput):
             "0599692c5298dd88f731960c55299f8de3331cf1"  # pragma: allowlist secret
         ]
     )
-    name: str | None = OutputField(
-        example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"]
-    )
+    name: str | None = OutputField(example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"])
     file_type: str | None = OutputField(example_values=["image/png"])
     id: int | None = OutputField(example_values=[722])
     container_id: int | None = OutputField(example_values=[2390])

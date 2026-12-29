@@ -157,9 +157,7 @@ def test_screenshot_removes_temporary_file_when_vaulting_fails(tmp_path, mocker)
         run_get_screenshot(
             SimpleNamespace(report_id="example", container_id=42),
             soar,
-            SimpleNamespace(
-                max_screenshot_size_mb=URLSCAN_DEFAULT_MAX_SCREENSHOT_SIZE_MB
-            ),
+            SimpleNamespace(max_screenshot_size_mb=URLSCAN_DEFAULT_MAX_SCREENSHOT_SIZE_MB),
         )
 
     assert vault.added_file is not None

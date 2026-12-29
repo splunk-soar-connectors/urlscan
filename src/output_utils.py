@@ -36,8 +36,7 @@ def _redact_captured_secrets(value: Any, parent_key: str | None = None) -> Any:
     for key, item in value.items():
         normalized_key = str(key).lower()
         if (parent_key == "cookies" and normalized_key == "value") or (
-            parent_key in _HEADER_CONTAINER_KEYS
-            and normalized_key in _SENSITIVE_HEADER_KEYS
+            parent_key in _HEADER_CONTAINER_KEYS and normalized_key in _SENSITIVE_HEADER_KEYS
         ):
             redacted[key] = _REDACTION_MARKER
         else:

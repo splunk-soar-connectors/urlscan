@@ -57,9 +57,7 @@ def _run_lookup(asset: BaseAsset, soar: SOARClient, query: str) -> LookupActionO
 
     if not response.ok:
         response_data = response.data if isinstance(response.data, dict) else {}
-        message = (
-            response.message or response_data.get("message") or URLSCAN_NO_DATA_ERROR
-        )
+        message = response.message or response_data.get("message") or URLSCAN_NO_DATA_ERROR
         raise ActionFailure(message)
 
     response_data = response.data if isinstance(response.data, dict) else {}
@@ -69,9 +67,7 @@ def _run_lookup(asset: BaseAsset, soar: SOARClient, query: str) -> LookupActionO
     return LookupActionOutput(**clean_output_data(response_data))
 
 
-def run_hunt_domain(
-    params: Any, soar: SOARClient, asset: BaseAsset
-) -> LookupActionOutput:
+def run_hunt_domain(params: Any, soar: SOARClient, asset: BaseAsset) -> LookupActionOutput:
     return _run_lookup(asset, soar, f"domain:{_escape_search_value(params.domain)}")
 
 
@@ -93,9 +89,7 @@ def run_lookup_malicious_domain(
 
     response_data = response.data if isinstance(response.data, dict) else {}
     if not response.ok:
-        message = (
-            response.message or response_data.get("message") or URLSCAN_NO_DATA_ERROR
-        )
+        message = response.message or response_data.get("message") or URLSCAN_NO_DATA_ERROR
         raise ActionFailure(message)
 
     count = response_data.get("count")

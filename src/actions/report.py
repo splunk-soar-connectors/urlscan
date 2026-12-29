@@ -49,9 +49,7 @@ def poll_submission(
         headers["API-Key"] = client.api_key
 
     for polling_attempt in range(1, URLSCAN_MAX_POLLING_ATTEMPTS + 1):
-        logger.progress(
-            f"Polling attempt {polling_attempt} of {URLSCAN_MAX_POLLING_ATTEMPTS}"
-        )
+        logger.progress(f"Polling attempt {polling_attempt} of {URLSCAN_MAX_POLLING_ATTEMPTS}")
 
         response = client.request(
             URLSCAN_POLL_SUBMISSION_ENDPOINT.format(report_uuid),
@@ -84,9 +82,7 @@ def poll_submission(
     raise ActionFailure(URLSCAN_REPORT_NOT_FOUND_ERROR.format(report_uuid))
 
 
-def run_get_report(
-    params: Any, soar: SOARClient, asset: BaseAsset
-) -> UrlscanReportOutput:
+def run_get_report(params: Any, soar: SOARClient, asset: BaseAsset) -> UrlscanReportOutput:
     message, report, added_tags_num = poll_submission(
         report_uuid=params.id,
         asset=asset,

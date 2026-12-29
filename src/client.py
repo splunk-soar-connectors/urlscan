@@ -68,9 +68,7 @@ class UrlscanClient:
         return cls(
             api_key=getattr(asset, "api_key", None),
             timeout=getattr(asset, "timeout", None),
-            verify_server_cert=(
-                True if verify_server_cert is None else verify_server_cert
-            ),
+            verify_server_cert=(True if verify_server_cert is None else verify_server_cert),
         )
 
     def _get_error_message_from_exception(self, exc: Exception) -> str:
@@ -105,9 +103,7 @@ class UrlscanClient:
             soup = BeautifulSoup(response.text, "html.parser")
             for element in soup(["script", "style", "footer", "nav"]):
                 element.extract()
-            error_text = "\n".join(
-                line.strip() for line in soup.text.splitlines() if line.strip()
-            )
+            error_text = "\n".join(line.strip() for line in soup.text.splitlines() if line.strip())
         except (TypeError, ValueError, AttributeError):
             logger.warning("Failed to parse HTML error response", exc_info=True)
             error_text = "Cannot parse error details"
@@ -152,9 +148,7 @@ class UrlscanClient:
         return UrlscanResponse(
             False,
             response_json,
-            URLSCAN_JSON_RESPONSE_SERVER_ERROR.format(
-                response.status_code, response.text
-            ),
+            URLSCAN_JSON_RESPONSE_SERVER_ERROR.format(response.status_code, response.text),
             response=response,
         )
 
@@ -226,15 +220,11 @@ class UrlscanClient:
                 client.stream("GET", endpoint) as response,
             ):
                 if response.status_code != 200:
-                    raise ActionFailure(
-                        URLSCAN_FILE_RESPONSE_ERROR.format(response.status_code)
-                    )
+                    raise ActionFailure(URLSCAN_FILE_RESPONSE_ERROR.format(response.status_code))
 
                 content_type = response.headers.get("Content-Type", "")
                 if "image" not in content_type and "octet-stream" not in content_type:
-                    raise ActionFailure(
-                        URLSCAN_FILE_RESPONSE_ERROR.format(response.status_code)
-                    )
+                    raise ActionFailure(URLSCAN_FILE_RESPONSE_ERROR.format(response.status_code))
 
                 content_length = response.headers.get("Content-Length")
                 if content_length:
@@ -244,9 +234,7 @@ class UrlscanClient:
                         declared_size = None
                     if declared_size is not None and declared_size > max_size_bytes:
                         raise ActionFailure(
-                            URLSCAN_SCREENSHOT_TOO_LARGE_ERROR.format(
-                                max_size_mb=max_size_mb
-                            )
+                            URLSCAN_SCREENSHOT_TOO_LARGE_ERROR.format(max_size_mb=max_size_mb)
                         )
 
                 downloaded_size = 0
@@ -254,9 +242,7 @@ class UrlscanClient:
                     downloaded_size += len(chunk)
                     if downloaded_size > max_size_bytes:
                         raise ActionFailure(
-                            URLSCAN_SCREENSHOT_TOO_LARGE_ERROR.format(
-                                max_size_mb=max_size_mb
-                            )
+                            URLSCAN_SCREENSHOT_TOO_LARGE_ERROR.format(max_size_mb=max_size_mb)
                         )
                     destination.write(chunk)
 
@@ -266,6 +252,4 @@ class UrlscanClient:
                 )
         except httpx.HTTPError as exc:
             error_message = self._get_error_message_from_exception(exc)
-            raise ActionFailure(
-                URLSCAN_SERVER_CONNECTIVITY_ERROR.format(error_message)
-            ) from exc
+            raise ActionFailure(URLSCAN_SERVER_CONNECTIVITY_ERROR.format(error_message)) from exc

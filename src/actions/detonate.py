@@ -47,9 +47,7 @@ def _with_tag_feedback(message: str, omitted_tags: list[str]) -> str:
     )
 
 
-def run_detonate_url(
-    params: Any, soar: SOARClient, asset: BaseAsset
-) -> DetonateActionOutput:
+def run_detonate_url(params: Any, soar: SOARClient, asset: BaseAsset) -> DetonateActionOutput:
     client = UrlscanClient.from_asset(asset)
 
     if not client.api_key:

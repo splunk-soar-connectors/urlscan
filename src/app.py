@@ -48,9 +48,7 @@ from .views import (
 
 
 class Asset(BaseAsset):
-    api_key: str | None = AssetField(
-        description="API key for urlscan.io", sensitive=True
-    )
+    api_key: str | None = AssetField(description="API key for urlscan.io", sensitive=True)
     timeout: float | None = AssetField(
         description="Timeout period for action (seconds)", default=120.0
     )

@@ -24,9 +24,7 @@ from ..constants import URLSCAN_BASE_URL
 from ..params import UrlscanMakeRequestParams
 
 
-def run_make_request(
-    params: UrlscanMakeRequestParams, asset: BaseAsset
-) -> MakeRequestOutput:
+def run_make_request(params: UrlscanMakeRequestParams, asset: BaseAsset) -> MakeRequestOutput:
     """Execute an arbitrary HTTP request against a urlscan.io API endpoint."""
     endpoint = params.endpoint.strip().lstrip("/")
     if not endpoint:
@@ -52,9 +50,7 @@ def run_make_request(
                 raise ActionFailure("The headers parameter must be a JSON object.")
             request_headers.update(extra_headers)
         except (json.JSONDecodeError, TypeError) as exc:
-            raise ActionFailure(
-                f"Invalid JSON in the headers parameter: {params.headers}"
-            ) from exc
+            raise ActionFailure(f"Invalid JSON in the headers parameter: {params.headers}") from exc
 
     request_url = f"{URLSCAN_BASE_URL}/{endpoint}"
     request_kwargs: dict[str, Any] = {
@@ -69,9 +65,7 @@ def run_make_request(
         try:
             parsed_params = json.loads(params.query_parameters)
             if not isinstance(parsed_params, dict):
-                raise ActionFailure(
-                    "The query_parameters parameter must be a JSON object."
-                )
+                raise ActionFailure("The query_parameters parameter must be a JSON object.")
             request_kwargs["params"] = parsed_params
         except (json.JSONDecodeError, TypeError):
             query_string = params.query_parameters.lstrip("?")
@@ -83,9 +77,7 @@ def run_make_request(
             parsed_body = json.loads(params.body)
             request_kwargs["json"] = parsed_body
         except (json.JSONDecodeError, TypeError) as exc:
-            raise ActionFailure(
-                f"Invalid JSON in the body parameter: {params.body}"
-            ) from exc
+            raise ActionFailure(f"Invalid JSON in the body parameter: {params.body}") from exc
 
     try:
         with httpx.Client(verify=params.verify_ssl) as http_client:

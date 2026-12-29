@@ -41,9 +41,7 @@ class GetReportParams(Params):
 
 
 class LookupDomainParams(Params):
-    domain: str = Param(
-        description="Domain to lookup", primary=True, cef_types=["domain"]
-    )
+    domain: str = Param(description="Domain to lookup", primary=True, cef_types=["domain"])
 
     @field_validator("domain")
     @classmethod
@@ -98,15 +96,11 @@ class LookupIpParams(Params):
 
 
 class DetonateUrlParams(Params):
-    url: str = Param(
-        description="URL to detonate", primary=True, cef_types=["url", "domain"]
-    )
+    url: str = Param(description="URL to detonate", primary=True, cef_types=["url", "domain"])
     tags: str | None = Param(
         description="Comma-separated list of tags to annotate this scan. Limited to 10 tags. Tags with lengths longer than 29 will be omitted"
     )
-    private: bool = Param(
-        description="Run a private scan", default=True, required=False
-    )
+    private: bool = Param(description="Run a private scan", default=True, required=False)
     custom_agent: str | None = Param(description="Override User-Agent for this scan")
     get_result: bool = Param(
         description="Get scan result in same call", default=True, required=False

@@ -60,9 +60,7 @@ class GetScreenshotViewOutput(ActionOutput):
             "0599692c5298dd88f731960c55299f8de3331cf1"  # pragma: allowlist secret
         ]
     )
-    name: str | None = OutputField(
-        example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"]
-    )
+    name: str | None = OutputField(example_values=["cf9412df-963e-46a2-849b-de693d055b7b.png"])
     file_type: str | None = OutputField(example_values=["image/png"])
     id: int | None = OutputField(example_values=[722])
     container_id: int | None = OutputField(example_values=[2390])
@@ -77,9 +75,7 @@ def render_detonate_url(outputs: list[DetonateViewOutput]) -> dict:
                 "message": output.message,
                 "description": output.description,
                 "url": output.requested_url,
-                "uuid": output.task.uuid
-                if output.task and output.task.uuid
-                else output.uuid,
+                "uuid": output.task.uuid if output.task and output.task.uuid else output.uuid,
                 "ip": output.page.ip if output.page else None,
                 "city": output.page.city if output.page else None,
                 "country": output.page.country if output.page else None,

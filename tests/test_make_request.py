@@ -25,9 +25,7 @@ def test_make_request_honors_secure_default_and_explicit_opt_out(mocker, verify_
     response = MagicMock(status_code=200, text="{}")
     http_client = MagicMock()
     http_client.__enter__.return_value.request.return_value = response
-    client_factory = mocker.patch(
-        "src.actions.make_request.httpx.Client", return_value=http_client
-    )
+    client_factory = mocker.patch("src.actions.make_request.httpx.Client", return_value=http_client)
     params = UrlscanMakeRequestParams(
         http_method="GET",
         endpoint="api/v1/search/",

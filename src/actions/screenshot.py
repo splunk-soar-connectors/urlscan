@@ -60,14 +60,8 @@ def run_get_screenshot(
     if container_id < 0:
         raise ActionFailure(ERROR_NEG_INT_PARAM.format(key="container_id"))
 
-    max_size_mb = getattr(
-        asset, "max_screenshot_size_mb", URLSCAN_DEFAULT_MAX_SCREENSHOT_SIZE_MB
-    )
-    if (
-        not isinstance(max_size_mb, int)
-        or isinstance(max_size_mb, bool)
-        or max_size_mb <= 0
-    ):
+    max_size_mb = getattr(asset, "max_screenshot_size_mb", URLSCAN_DEFAULT_MAX_SCREENSHOT_SIZE_MB)
+    if not isinstance(max_size_mb, int) or isinstance(max_size_mb, bool) or max_size_mb <= 0:
         raise ActionFailure(URLSCAN_INVALID_SCREENSHOT_SIZE_ERROR)
     max_size_bytes = max_size_mb * 1024 * 1024
 
@@ -91,17 +85,13 @@ def run_get_screenshot(
             file_location=str(temporary_file),
             file_name=file_name,
         )
-        attachments = soar.vault.get_attachment(
-            vault_id=vault_id, container_id=container_id
-        )
+        attachments = soar.vault.get_attachment(vault_id=vault_id, container_id=container_id)
         if not attachments:
             raise SoarAPIError(
                 "Could not find meta information of the downloaded screenshot's Vault"
             )
     except (OSError, SoarAPIError) as exc:
-        raise ActionFailure(
-            f"Failed to download screenshot in Vault. Error : {exc}"
-        ) from exc
+        raise ActionFailure(f"Failed to download screenshot in Vault. Error : {exc}") from exc
     finally:
         if temporary_file is not None:
             temporary_file.unlink(missing_ok=True)
@@ -117,9 +107,7 @@ def run_get_screenshot(
         "size": attachment.size,
     }
 
-    soar.set_message(
-        URLSCAN_SCREENSHOT_SUCCESS_MESSAGE.format(container_id=container_id)
-    )
+    soar.set_message(URLSCAN_SCREENSHOT_SUCCESS_MESSAGE.format(container_id=container_id))
     soar.set_summary(
         ScreenshotSummary(
             vault_id=screenshot_data["vault_id"],
