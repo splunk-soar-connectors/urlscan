@@ -14,7 +14,6 @@
 import json
 from typing import Any
 
-
 _REDACTION_MARKER = "[REDACTED]"
 _HEADER_CONTAINER_KEYS = {"headers", "requestheaders"}
 _SENSITIVE_HEADER_KEYS = {

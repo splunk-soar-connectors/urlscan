@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from soar_sdk.app import App
-from soar_sdk.asset import BaseAsset, AssetField
+from soar_sdk.asset import AssetField, BaseAsset
 
 from .actions.connectivity import run_test_connectivity
 from .actions.detonate import run_detonate_url

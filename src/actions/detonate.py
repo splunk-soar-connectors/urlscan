@@ -32,8 +32,8 @@ from ..constants import (
     URLSCAN_TAGS_EXCEED_MAX_ERROR,
     URLSCAN_TAGS_OMITTED_NOTICE,
 )
-from ..outputs import DetonateActionOutput, DetonateSummary
 from ..output_utils import clean_output_data
+from ..outputs import DetonateActionOutput, DetonateSummary
 from .report import poll_submission
 from .screenshot import run_get_screenshot
 

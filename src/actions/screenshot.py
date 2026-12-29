@@ -29,8 +29,8 @@ from ..constants import (
     URLSCAN_SCREENSHOT_ENDPOINT,
     URLSCAN_SCREENSHOT_SUCCESS_MESSAGE,
 )
-from ..outputs import ScreenshotActionOutput, ScreenshotSummary
 from ..output_utils import clean_output_data
+from ..outputs import ScreenshotActionOutput, ScreenshotSummary
 
 
 def run_get_screenshot(

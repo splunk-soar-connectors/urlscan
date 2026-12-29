@@ -30,8 +30,8 @@ from ..constants import (
     URLSCAN_POLLING_INTERVAL,
     URLSCAN_REPORT_NOT_FOUND_ERROR,
 )
-from ..outputs import ReportSummary, UrlscanReportOutput
 from ..output_utils import clean_output_data
+from ..outputs import ReportSummary, UrlscanReportOutput
 
 logger = getLogger()
 

@@ -28,13 +28,13 @@ from ..constants import (
     URLSCAN_PRO_API_KEY_MISSING_ERROR,
     URLSCAN_SEARCH_ENDPOINT,
 )
+from ..output_utils import clean_output_data
 from ..outputs import (
     LookupActionOutput,
     LookupSummary,
     MaliciousDomainOutput,
     MaliciousDomainSummary,
 )
-from ..output_utils import clean_output_data
 
 URLSCAN_SEARCH_RESERVED_CHARS = frozenset('+-=&|><!(){}[]^"~*?:\\/')
 
